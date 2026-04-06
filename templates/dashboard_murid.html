@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Murid{% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-card {
+        background: linear-gradient(135deg, var(--secondary) 0%, var(--white) 100%);
+        border-radius: var(--border-radius-lg);
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow-md);
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 3px solid var(--primary);
+        display: inline-block;
+    }
+    
+    .quiz-card {
+        transition: all var(--transition-normal);
+        height: 100%;
+    }
+    
+    .quiz-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-xl);
+    }
+    
+    .badge-mapel {
+        background: linear-gradient(135deg, var(--primary) 0%, var(--tertiary) 100%);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: var(--border-radius-xl);
+        font-size: 0.75rem;
+    }
+    
+    .nilai-card {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--tertiary);
+    }
+    
+    .empty-state {
+        text-align: center;
+        padding: 3rem;
+        background: var(--white);
+        border-radius: var(--border-radius-lg);
+    }
+    
+    .empty-state i {
+        font-size: 4rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+    }
+    
+    .filter-input {
+        border: 2px solid var(--gray-300);
+        border-radius: var(--border-radius-md);
+        padding: 0.5rem 1rem;
+        transition: all var(--transition-fast);
+    }
+    
+    .filter-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(156, 204, 101, 0.25);
+        outline: none;
+    }
+    
+    .btn-reset {
+        background: var(--gray-600);
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius-md);
+        transition: all var(--transition-fast);
+    }
+    
+    .btn-reset:hover {
+        background: var(--gray-800);
+        transform: translateY(-2px);
+    }
+    
+    .riwayat-card {
+        border-left: 4px solid var(--primary);
+    }
+    
+    .nilai-badge {
+        font-size: 1.25rem;
+        font-weight: 700;
+        padding: 0.5rem 1rem;
+        border-radius: var(--border-radius-md);
+    }
+    
+    .nilai-badge.A {
+        background: linear-gradient(135deg, #4CAF50 0%, #388E3C 100%);
+        color: white;
+    }
+    
+    .nilai-badge.B {
+        background: linear-gradient(135deg, #8BC34A 0%, #689F38 100%);
+        color: white;
+    }
+    
+    .nilai-badge.C {
+        background: linear-gradient(135deg, #FFC107 0%, #FF9800 100%);
+        color: white;
+    }
+    
+    .nilai-badge.D {
+        background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+        color: white;
+    }
+    
+    .nilai-badge.E {
+        background: linear-gradient(135deg, #F44336 0%, #D32F2F 100%);
+        color: white;
+    }
+    
+    .stats-card {
+        background: var(--white);
+        border-radius: var(--border-radius-lg);
+        padding: 1.5rem;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: all var(--transition-normal);
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-md);
+    }
+    
+    .stats-card i {
+        font-size: 2rem;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+    }
+    
+    .stats-card h3 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+        color: var(--tertiary);
+    }
+    
+    @media (max-width: 768px) {
+        .search-card .row > div {
+            margin-bottom: 1rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <h2 class="mb-4">
+        <i class="bi bi-speedometer2"></i> Dashboard Murid
+        <small class="text-muted fs-6">Selamat datang, {{ session.get('nama_murid', 'Murid') }}!</small>
+    </h2>
+    
+    <!-- Search & Filter Card -->
+    <div class="search-card">
+        <form method="GET" action="{{ url_for('dashboard_murid') }}" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label fw-bold">
+                    <i class="bi bi-person"></i> Cari berdasarkan Nama Guru
+                </label>
+                <input type="text" name="search_guru" class="filter-input w-100" 
+                       placeholder="Masukkan nama guru..." value="{{ search_guru or '' }}">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label fw-bold">
+                    <i class="bi bi-book"></i> Cari berdasarkan Mata Pelajaran
+                </label>
+                <input type="text" name="search_mapel" class="filter-input w-100" 
+                       placeholder="Masukkan mata pelajaran..." value="{{ search_mapel or '' }}">
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100 mb-2">
+                    <i class="bi bi-search"></i> Cari
+                </button>
+                <a href="{{ url_for('dashboard_murid') }}" class="btn btn-reset w-100">
+                    <i class="bi bi-arrow-repeat"></i> Reset
+                </a>
+            </div>
+        </form>
+    </div>
+    
+    <!-- Kuis yang Belum Dikerjakan -->
+    <div class="mb-5">
+        <h3 class="section-title">
+            <i class="bi bi-hourglass-split me-2"></i>Kuis Tersedia
+            <span class="badge bg-primary ms-2">{{ quizzes_belum|length if quizzes_belum else 0 }}</span>
+        </h3>
+        
+        {% if quizzes_belum and quizzes_belum|length > 0 %}
+            <div class="row">
+                {% for quiz in quizzes_belum %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card quiz-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title mb-0">{{ quiz.judul_kuis }}</h5>
+                                <span class="badge-mapel">{{ quiz.mata_pelajaran or 'Umum' }}</span>
+                            </div>
+                            <p class="card-text text-muted small mb-2">
+                                <i class="bi bi-person"></i> {{ quiz.nama_guru }}<br>
+                                <i class="bi bi-question-circle"></i> {{ quiz.jumlah_soal or 0 }} soal<br>
+                                <i class="bi bi-calendar"></i> {{ quiz.tanggal_buat }}
+                            </p>
+                            <div class="mt-3">
+                                <a href="{{ url_for('ambil_kuis', id_kuis=quiz.id_kuis) }}" class="btn btn-primary w-100">
+                                    <i class="bi bi-play-circle"></i> Kerjakan Kuis
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="bi bi-inbox"></i>
+                <h5>Tidak ada kuis tersedia</h5>
+                <p class="text-muted">Belum ada kuis yang bisa Anda kerjakan. Silakan cek lagi nanti.</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Riwayat Kuis yang Sudah Dikerjakan -->
+    <div class="mt-5">
+        <h3 class="section-title">
+            <i class="bi bi-clock-history me-2"></i>Riwayat Kuis
+            <span class="badge bg-secondary ms-2">{{ quizzes_riwayat|length if quizzes_riwayat else 0 }}</span>
+        </h3>
+        
+        {% if quizzes_riwayat and quizzes_riwayat|length > 0 %}
+            <div class="row">
+                {% for quiz in quizzes_riwayat %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card quiz-card riwayat-card h-100">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="card-title mb-0">{{ quiz.judul_kuis }}</h5>
+                                <span class="badge-mapel">{{ quiz.mata_pelajaran or 'Umum' }}</span>
+                            </div>
+                            <p class="card-text text-muted small mb-2">
+                                <i class="bi bi-person"></i> {{ quiz.nama_guru }}<br>
+                                <i class="bi bi-question-circle"></i> {{ quiz.jumlah_soal or 0 }} soal
+                            </p>
+                            
+                            <!-- Nilai Display -->
+                            <div class="text-center my-3">
+                                {% set nilai_int = quiz.nilai|int if quiz.nilai else 0 %}
+                                {% if nilai_int >= 85 %}
+                                    {% set grade = 'A' %}
+                                    {% set grade_text = 'Sangat Baik' %}
+                                {% elif nilai_int >= 70 %}
+                                    {% set grade = 'B' %}
+                                    {% set grade_text = 'Baik' %}
+                                {% elif nilai_int >= 60 %}
+                                    {% set grade = 'C' %}
+                                    {% set grade_text = 'Cukup' %}
+                                {% elif nilai_int >= 50 %}
+                                    {% set grade = 'D' %}
+                                    {% set grade_text = 'Kurang' %}
+                                {% else %}
+                                    {% set grade = 'E' %}
+                                    {% set grade_text = 'Perbaikan' %}
+                                {% endif %}
+                                
+                                <div class="nilai-badge {{ grade }} d-inline-block">
+                                    {{ "%.0f"|format(quiz.nilai) if quiz.nilai else 0 }}
+                                </div>
+                                <div class="mt-1">
+                                    <span class="badge bg-light text-dark">{{ grade_text }}</span>
+                                </div>
+                            </div>
+                            
+                            <p class="card-text text-muted small">
+                                <i class="bi bi-calendar-check"></i> Dikerjakan: {{ quiz.tanggal_kerja }}<br>
+                                <i class="bi bi-check-circle"></i> Jawaban Benar: {{ quiz.jawaban_benar or 0 }}/{{ quiz.jumlah_soal or 0 }}
+                            </p>
+                            
+                            <div class="mt-3">
+                                <a href="{{ url_for('hasil_kuis', id_hasil=quiz.id_hasil) }}" class="btn btn-outline-primary w-100">
+                                    <i class="bi bi-eye"></i> Lihat Detail
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class="bi bi-journal-x"></i>
+                <h5>Belum ada riwayat kuis</h5>
+                <p class="text-muted">Anda belum mengerjakan kuis apapun. Yuk kerjakan kuis yang tersedia!</p>
+            </div>
+        {% endif %}
+    </div>
+    
+    <!-- Statistik Ringkas -->
+    {% if quizzes_riwayat and quizzes_riwayat|length > 0 %}
+    <div class="row mt-4">
+        <div class="col-md-4 mb-3">
+            <div class="stats-card">
+                <i class="bi bi-trophy"></i>
+                <h3>{{ quizzes_riwayat|length }}</h3>
+                <p class="text-muted mb-0">Total Kuis Dikerjakan</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="stats-card">
+                <i class="bi bi-graph-up"></i>
+                <h3>
+                    {% set rata_rata = quizzes_riwayat|map(attribute='nilai')|sum / quizzes_riwayat|length %}
+                    {{ "%.1f"|format(rata_rata) }}
+                </h3>
+                <p class="text-muted mb-0">Rata-rata Nilai</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-3">
+            <div class="stats-card">
+                <i class="bi bi-star"></i>
+                <h3>
+                    {% set tertinggi = quizzes_riwayat|map(attribute='nilai')|select|list|max %}
+                    {{ "%.0f"|format(tertinggi) if tertinggi else 0 }}
+                </h3>
+                <p class="text-muted mb-0">Nilai Tertinggi</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

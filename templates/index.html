@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Beranda - Quiz Sekolah{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-80">
+    <div class="col-md-8 text-center">
+        <div class="card p-5">
+            <h1 class="display-4 mb-4" style="color: var(--tertiary);">
+                <i class="bi bi-journal-check"></i> Quiz Sekolah
+            </h1>
+            <p class="lead mb-4">
+                Platform kuis interaktif untuk guru dan murid. Buat kuis, kerjakan soal, dan pantau perkembangan belajar!
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg px-4">
+                    <i class="bi bi-box-arrow-in-right"></i> Login
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg px-4">
+                    <i class="bi bi-person-plus"></i> Register
+                </a>
+            </div>
+            
+            <hr class="my-5">
+            
+            <div class="row mt-4">
+                <div class="col-md-4 mb-3">
+                    <i class="bi bi-person-chalkboard fs-1" style="color: var(--tertiary);"></i>
+                    <h5>Untuk Guru</h5>
+                    <p>Buat dan kelola kuis, lihat hasil murid, analisis pembelajaran</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <i class="bi bi-person-graduate fs-1" style="color: var(--tertiary);"></i>
+                    <h5>Untuk Murid</h5>
+                    <p>Kerjakan kuis, lihat nilai, dan pantau perkembangan belajar</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <i class="bi bi-graph-up fs-1" style="color: var(--tertiary);"></i>
+                    <h5>Laporan Lengkap</h5>
+                    <p>Dapatkan feedback dan analisis hasil kuis secara detail</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

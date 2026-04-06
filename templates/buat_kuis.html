@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Buat Kuis{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center fade-in">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Buat Kuis Baru</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-tag"></i> Judul Kuis
+                        </label>
+                        <input type="text" name="judul" class="form-control" placeholder="Contoh: Ulangan Matematika Bab 1" required>
+                        <div class="form-text">Beri judul yang jelas untuk kuis Anda.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">
+                            <i class="bi bi-book"></i> Mata Pelajaran
+                        </label>
+                        <input type="text" name="mata_pelajaran" class="form-control" placeholder="Contoh: Matematika, IPA, Bahasa Indonesia" required>
+                        <div class="form-text">Masukkan mata pelajaran untuk memudahkan pencarian.</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-save"></i> Buat Kuis & Tambah Soal
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Tips Card -->
+        <div class="card mt-3">
+            <div class="card-body">
+                <h6 class="fw-bold">
+                    <i class="bi bi-lightbulb text-warning"></i> Tips Membuat Kuis yang Baik:
+                </h6>
+                <ul class="small text-muted mb-0">
+                    <li>Buat judul yang spesifik dan mudah dipahami</li>
+                    <li>Tentukan mata pelajaran dengan tepat</li>
+                    <li>Buat pertanyaan yang jelas dan tidak ambigu</li>
+                    <li>Sediakan pilihan jawaban yang relevan</li>
+                    <li>Tentukan tingkat kesulitan yang sesuai</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

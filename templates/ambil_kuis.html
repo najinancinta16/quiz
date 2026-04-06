@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Kerjakan Kuis - {{ kuis.judul_kuis }}{% endblock %}
+
+{% block extra_css %}
+<style>
+    .question-container {
+        margin-bottom: 2rem;
+        padding: 1rem;
+        background: white;
+        border-radius: 0.5rem;
+    }
+    .radio-group {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .radio-option {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">{{ kuis.judul_kuis }}</h4>
+        <small>Jumlah Soal: {{ questions|length }}</small>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('kerjakan_kuis', id_kuis=kuis.id_kuis) }}">
+            {% for question in questions %}
+            <div class="question-container">
+                <h5>{{ loop.index }}. {{ question.pertanyaan }}</h5>
+                <div class="radio-group mt-3">
+                    <label class="radio-option">
+                        <input type="radio" name="question_{{ question.id_soal }}" value="A" required>
+                        A. {{ question.pilihan_a }}
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="question_{{ question.id_soal }}" value="B">
+                        B. {{ question.pilihan_b }}
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="question_{{ question.id_soal }}" value="C">
+                        C. {{ question.pilihan_c }}
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="question_{{ question.id_soal }}" value="D">
+                        D. {{ question.pilihan_d }}
+                    </label>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <div class="d-flex justify-content-between mt-4">
+                <a href="{{ url_for('dashboard_murid') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Batal
+                </a>
+                <button type="submit" class="btn btn-primary" onclick="return confirm('Yakin ingin mengirim jawaban?')">
+                    <i class="bi bi-send"></i> Kirim Jawaban
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

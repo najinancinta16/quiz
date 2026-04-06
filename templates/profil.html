@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Profil Saya{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0"><i class="bi bi-person-circle"></i> Profil Saya</h4>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <i class="bi bi-person-circle" style="font-size: 5rem; color: var(--tertiary);"></i>
+                </div>
+                <table class="table table-borderless">
+                    <tr>
+                        <th width="30%">Nama</th>
+                        <td>{{ user.nama }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email</th>
+                        <td>{{ user.email }}</td>
+                    </tr>
+                    <tr>
+                        <th>Role</th>
+                        <td>
+                            {% if user.role == 'guru' %}
+                                <span class="badge bg-primary">Guru</span>
+                            {% else %}
+                                <span class="badge bg-success">Murid</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% if user.role == 'murid' %}
+                    <tr>
+                        <th>Kelas</th>
+                        <td>{{ user.kelas }}</td>
+                    </tr>
+                    {% endif %}
+                </table>
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('logout') }}" class="btn btn-danger">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
